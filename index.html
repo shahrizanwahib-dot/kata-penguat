@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass Kata Penguat PRO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Pacifico&family=Poppins:wght@600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { 
+            --insta-grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --primary-blue: #003E67;
+            --secondary-blue: #0098DA;
+        }
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #e2e8f0; 
+            margin: 0; 
+            overflow-y: auto; 
+        }
+        
+        /* --- SLIDE STYLES (Enlarged Fonts 1.6x) --- */
+        .slide-view { 
+            width: 100vw; 
+            min-height: 100vh; 
+            background: #fff; 
+            display: flex; 
+            flex-direction: column; 
+            padding: 80px;
+            position: relative;
+        }
+        .slide-view::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 35%; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 152, 218, 0.05));
+            clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+            pointer-events: none;
+        }
+        
+        .slide-title { font-family: 'Poppins', sans-serif; font-size: 5.6rem; font-weight: 800; color: var(--primary-blue); line-height: 1.1; margin-bottom: 2rem; }
+        .slide-subtitle { font-size: 2.4rem; color: var(--secondary-blue); font-weight: 400; text-transform: uppercase; letter-spacing: 3px; }
+        
+        .tile-card { 
+            background: #fff; 
+            border: 4px solid #e2e8f0; 
+            border-radius: 30px; 
+            padding: 40px; 
+            transition: 0.3s; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        .tile-card h3 { font-size: 2.8rem; color: var(--primary-blue); margin-bottom: 1rem; }
+        .tile-card p { font-size: 1.8rem; color: #475569; }
+
+        .formula-box { font-size: 1.8rem; padding: 40px; border-radius: 30px; width: 100%; margin-bottom: 1.5rem; }
+
+        /* --- INSTAGRAMMAR STYLES --- */
+        #instagrammar-ui {
+            display: none; 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(0,0,0,0.92);
+            z-index: 9999; 
+            align-items: center; 
+            justify-content: center;
+            backdrop-filter: blur(15px);
+            padding: 20px;
+        }
+        
+        .phone-frame {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            max-height: 900px;
+            background: white; 
+            border-radius: 30px;
+            position: relative; 
+            overflow: hidden; 
+            color: black;
+            box-shadow: 0 0 60px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @media (min-width: 768px) {
+            .phone-frame { border: 10px solid #1a1a1a; }
+            .notch { display: block; }
+        }
+        
+        @media (max-width: 767px) {
+            #instagrammar-ui { padding: 0; }
+            .phone-frame { border-radius: 0; max-height: 100vh; }
+            .notch { display: none; }
+        }
+
+        .notch { 
+            position: absolute; 
+            top: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 160px; 
+            height: 25px; 
+            background: #1a1a1a; 
+            border-bottom-left-radius: 20px; 
+            border-bottom-right-radius: 20px; 
+            z-index: 100; 
+        }
+        
+        .btn-insta { background: var(--insta-grad); color: white; font-weight: 700; border-radius: 15px; padding: 18px; width: 100%; cursor: pointer; border: none; font-size: 1.2rem; }
+        
+        .correct-pulse { border: 3px solid #22c55e !important; background: #f0fdf4 !important; }
+        .wrong-shake { animation: shake 0.4s ease-in-out; border: 3px solid #ef4444 !important; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* Modal Reset */
+        #reset-modal { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1: MASTERCLASS SLIDES -->
+    <div id="slides-layer">
+        
+        <!-- Slide 0: Title -->
+        <div class="slide-view" id="slide-0">
+            <div class="flex-1 flex flex-col justify-center relative z-10">
+                <div class="w-32 h-3 bg-[#0098DA] mb-12"></div>
+                <h1 class="slide-title uppercase tracking-tighter text-black">Masterclass:<br>Kata Penguat</h1>
+                <p class="slide-subtitle">Strategi Penulisan Deskriptif Profesional</p>
+                <div class="mt-20 flex items-center gap-6 text-gray-400 font-bold uppercase text-lg tracking-widest">
+                    <span>IGCSE Malay PRO</span>
+                    <span>&bull;</span>
+                    <span>Modul 04</span>
+                </div>
+            </div>
+            <div class="mt-auto flex justify-between items-center relative z-10 border-t pt-8">
+                <p class="text-gray-400 text-lg font-mono">Guna Anak Panah [→] | 'f' Fullscreen</p>
+                <div class="flex gap-4">
+                    <button onclick="changeSlide(1)" class="bg-black text-white px-14 py-6 rounded-full font-bold uppercase text-xl tracking-widest hover:bg-gray-800 transition shadow-lg">Seterusnya</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 1: Klasifikasi -->
+        <div class="slide-view hidden" id="slide-1">
+            <h2 class="text-5xl font-bold text-[#003E67] mb-16 uppercase tracking-tight">1. Klasifikasi Kata Penguat</h2>
+            <div class="flex flex-col gap-8 flex-1">
+                <div class="tile-card flex items-center gap-10">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex-shrink-0 flex items-center justify-center text-blue-600"><i data-lucide="arrow-right-to-bracket" class="w-10 h-10"></i></div>
+                    <div>
+                        <h3 class="font-bold">Hadapan (Before)</h3>
+                        <p class="leading-relaxed text-2xl">Diletakkan <b>SEBELUM</b> kata adjektif. <br><span class="bg-blue-100 px-3 py-1 rounded italic font-bold text-blue-800">Terlalu, Paling, Agak, Cukup.</span></p>
+                    </div>
+                </div>
+                <div class="tile-card flex items-center gap-10">
+                    <div class="w-24 h-24 bg-purple-100 rounded-full flex-shrink-0 flex items-center justify-center text-purple-600"><i data-lucide="arrow-right-from-bracket" class="w-10 h-10"></i></div>
+                    <div>
+                        <h3 class="font-bold">Belakang (After)</h3>
+                        <p class="leading-relaxed text-2xl">Diletakkan <b>SELEPAS</b> kata adjektif. <br><span class="bg-purple-100 px-3 py-1 rounded italic font-bold text-purple-800">Sekali, Benar, Nian.</span></p>
+                    </div>
+                </div>
+                <div class="tile-card flex items-center gap-10">
+                    <div class="w-24 h-24 bg-pink-100 rounded-full flex-shrink-0 flex items-center justify-center text-pink-600"><i data-lucide="arrows-left-right" class="w-10 h-10"></i></div>
+                    <div>
+                        <h3 class="font-bold">Bebas (Flexible)</h3>
+                        <p class="leading-relaxed text-2xl">Boleh di <b>depan ATAU belakang</b>. <br><span class="bg-pink-100 px-3 py-1 rounded italic font-bold text-pink-800">Sangat, Amat, Sungguh.</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-between items-center bg-white py-6 border-t sticky bottom-0">
+                <button onclick="changeSlide(-1)" class="text-gray-400 font-bold uppercase text-lg">Kembali</button>
+                <button onclick="changeSlide(1)" class="bg-black text-white px-12 py-5 rounded-full font-bold text-xl">Seterusnya</button>
+            </div>
+        </div>
+
+        <!-- Slide 2: Formula Pro -->
+        <div class="slide-view hidden" id="slide-2">
+            <h2 class="text-5xl font-bold text-[#003E67] mb-12 uppercase tracking-tight text-black">2. Formula Penulisan Elit</h2>
+            <div class="flex flex-col gap-10 flex-1">
+                <div class="formula-box bg-green-50 border-l-8 border-green-500 rounded-r-3xl">
+                    <h4 class="font-bold text-green-800 mb-4 text-3xl">✅ Gabungan Super (Diterima)</h4>
+                    <p class="text-2xl text-green-700">Formula <b>Bebas + Belakang</b> memberikan penekanan berganda yang gramatis.</p>
+                    <div class="mt-4 flex flex-wrap gap-4 text-xl italic font-mono text-black">
+                        <span class="bg-white p-2 rounded border">Sangat cantik sekali</span>
+                        <span class="bg-white p-2 rounded border">Amat luas sekali</span>
+                        <span class="bg-white p-2 rounded border">Sungguh kacak benar</span>
+                    </div>
+                </div>
+                <div class="formula-box bg-blue-50 border-l-8 border-blue-500 rounded-r-3xl">
+                    <h4 class="font-bold text-blue-800 mb-4 text-3xl text-black">💡 Tips IGCSE: NIAN</h4>
+                    <p class="text-2xl text-blue-700">'Nian' bukan sekadar penguat, ia membawa elemen puitis untuk <b>keindahan</b> atau <b>kecantikan</b> sahaja.</p>
+                    <div class="mt-4 p-4 bg-white/50 rounded-xl text-black italic">
+                        "Indah nian pemandangan di lereng gunung itu." (Tepat) <br>
+                        "Pedas nian sambal belacan ini." (Tidak Tepat)
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-between items-center bg-white py-6 border-t sticky bottom-0">
+                <button onclick="changeSlide(-1)" class="text-gray-400 font-bold uppercase text-lg">Kembali</button>
+                <button onclick="changeSlide(1)" class="bg-black text-white px-12 py-5 rounded-full font-bold text-xl">Seterusnya</button>
+            </div>
+        </div>
+
+        <!-- Slide 3: Analisis Kesalahan -->
+        <div class="slide-view hidden" id="slide-3">
+            <h2 class="text-5xl font-bold text-[#003E67] mb-12 uppercase tracking-tight text-black">3. Analisis Kesalahan (Grammar Trap)</h2>
+            <div class="flex flex-col gap-10 flex-1">
+                <div class="formula-box bg-red-50 border-l-8 border-red-500 rounded-r-3xl">
+                    <h4 class="font-bold text-red-800 mb-4 text-3xl uppercase">❌ Redundansi (Haram)</h4>
+                    <p class="text-2xl text-red-700">Dilarang menggabungkan <b>Hadapan</b> dengan <b>Belakang</b> yang membawa maksud sama.</p>
+                    <div class="mt-6 flex flex-col gap-3">
+                        <div class="flex items-center gap-4 text-xl">
+                            <span class="text-red-600 line-through font-mono">Paling cantik sekali</span>
+                            <span class="text-gray-400">➜</span>
+                            <span class="text-green-700 font-bold">Paling cantik / Cantik sekali</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-xl">
+                            <span class="text-red-600 line-through font-mono">Terlalu mahal sekali</span>
+                            <span class="text-gray-400">➜</span>
+                            <span class="text-green-700 font-bold">Terlalu mahal / Mahal sekali</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tile-card bg-slate-900 text-white border-none p-10">
+                    <h3 class="text-yellow-400 uppercase text-xl tracking-widest font-bold">Kuiz Cepat:</h3>
+                    <p class="text-3xl mt-6">"Pemandangan itu sungguh indah nian."</p>
+                    <p class="text-xl mt-4 text-blue-300 italic">Betul ke salah? (Jawapan: BETUL, sebab 'Sungguh' adalah bebas, boleh digabung dengan 'Nian').</p>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-between items-center bg-white py-6 border-t sticky bottom-0">
+                <button onclick="changeSlide(-1)" class="text-gray-400 font-bold uppercase text-lg">Kembali</button>
+                <button onclick="startInstaGrammar()" class="bg-gradient-to-r from-purple-600 to-pink-500 text-white px-16 py-8 rounded-full font-bold text-2xl shadow-2xl hover:scale-105 transition-all">MULA LATIHAN (14 MISI) →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: INSTAGRAMMAR UI -->
+    <div id="instagrammar-ui">
+        <div class="phone-frame animate-pop">
+            <div class="notch"></div>
+            
+            <!-- Modal Reset (Teacher Only) -->
+            <div id="reset-modal">
+                <div class="bg-white p-8 rounded-3xl w-full text-center shadow-2xl">
+                    <h4 class="font-bold text-xl mb-4 text-black">Reset Database?</h4>
+                    <p class="text-sm text-gray-500 mb-6">Sila masukkan password cikgu untuk memadam semua post.</p>
+                    <div class="flex flex-col gap-3">
+                        <input type="password" id="resetPassword" placeholder="Password" class="w-full border-2 p-3 rounded-xl outline-none focus:border-red-500 text-black font-bold text-center">
+                        <button onclick="confirmReset()" class="bg-red-500 text-white py-4 rounded-xl font-bold hover:bg-red-600">SAHKAN RESET</button>
+                        <button onclick="document.getElementById('reset-modal').style.display='none'" class="bg-gray-100 text-black py-4 rounded-xl font-bold">BATAL</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-full flex flex-col bg-white overflow-y-auto no-scrollbar" id="insta-content">
+                
+                <!-- LOGIN -->
+                <div id="insta-login" class="flex-1 flex flex-col justify-center p-8 text-center">
+                    <div class="w-24 h-24 bg-gradient-to-tr from-yellow-400 to-purple-600 rounded-[35px] mx-auto flex items-center justify-center mb-8 shadow-2xl">
+                        <i data-lucide="camera" class="text-white w-12 h-12"></i>
+                    </div>
+                    <h2 class="font-['Pacifico'] text-4xl mb-4 text-black">InstaGrammar</h2>
+                    <p class="text-xs text-gray-400 mb-12 uppercase tracking-widest font-bold">Aktiviti Kelas 25 Ejen</p>
+                    <input type="text" id="studentName" placeholder="Nama Anda (Ejen)" class="w-full border-2 p-5 rounded-2xl mb-8 outline-none focus:border-pink-500 bg-gray-50 text-black font-semibold text-lg">
+                    <button onclick="enterApp()" class="btn-insta py-6 text-xl shadow-xl">LOG MASUK</button>
+                </div>
+
+                <!-- FEED -->
+                <div id="insta-feed" class="hidden h-full flex flex-col">
+                    <header class="h-20 border-b flex justify-between items-end px-6 pb-4 sticky top-0 bg-white/95 backdrop-blur z-50">
+                        <span class="font-['Pacifico'] text-3xl text-black">InstaGrammar</span>
+                        <div class="flex gap-5 text-black"><i data-lucide="plus-square" class="w-7 h-7"></i><i data-lucide="heart" class="w-7 h-7"></i><i data-lucide="send" class="w-7 h-7"></i></div>
+                    </header>
+                    
+                    <div class="flex-1 overflow-y-auto no-scrollbar pb-32" id="drill-list">
+                        <!-- Content -->
+                    </div>
+
+                    <nav class="absolute bottom-0 w-full h-24 bg-white border-t flex justify-around items-center px-6 z-50">
+                        <i data-lucide="home" class="text-pink-600 w-8 h-8 cursor-pointer" onclick="resetDrills();"></i>
+                        <i data-lucide="search" class="text-gray-300 w-8 h-8"></i>
+                        <i data-lucide="globe" class="text-gray-300 w-8 h-8 cursor-pointer" onclick="showExplore()"></i>
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-[10px] font-bold text-black" id="user-badge">?</div>
+                    </nav>
+                </div>
+
+                <!-- EXPLORE (Teacher Control) -->
+                <div id="insta-explore" class="hidden h-full flex flex-col">
+                    <header class="h-20 border-b flex justify-between items-end px-6 pb-4 sticky top-0 bg-white/95 z-50">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-xl text-black">Explore Feed</span>
+                            <button onclick="document.getElementById('reset-modal').style.display='flex'" class="p-2 hover:bg-gray-100 rounded-lg">
+                                <i data-lucide="settings" class="w-4 h-4 text-gray-300"></i>
+                            </button>
+                        </div>
+                        <button onclick="closeExplore()" class="text-sm font-bold text-gray-400 uppercase">Tutup</button>
+                    </header>
+                    <div id="explore-container" class="flex-1 overflow-y-auto p-6 space-y-6 pb-32">
+                        <div class="text-center py-24 text-gray-300 italic text-lg text-black">Melihat hasil kerja rakan...</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SCRIPT URL GOOGLE APPS SCRIPT
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6UV_Vm69jONg4OP_BPP9KTNJ2R8MEXKMWF91taIt7sr0BPSkTr09HJWzvXIXSpJTA/exec"; 
+        
+        let currentSlideIdx = 0;
+        let userData = { name: '', score: 0 };
+        let drillIdx = 0;
+        let activeDrills = []; 
+        let autoRefresh = null;
+
+        const ORIGINAL_DRILLS = [
+            /* Nama Fail: ayam-penyet.jpg Prompt: Foto ayam penyet yang pedas... */
+            { q: "Ayam penyet ini pedas _______ !", options: ["sekali", "nian", "paling"], ans: "sekali", type: "multiple", img: "ayam-penyet.jpg" },
+            { q: "Ejen Ali _______ tangkas menentang musuh.", options: ["sekali", "amat", "benar"], ans: "amat", type: "multiple", img: "robot-ali.jpg" },
+            { q: "Pemandangan di tasik itu indah _______ .", options: ["agak", "nian", "paling"], ans: "nian", type: "multiple", img: "tasik-indah.jpg" },
+            { q: "Laptop ini _______ canggih dan nipis.", options: ["paling", "benar", "sekali"], ans: "paling", type: "multiple", img: "laptop-nipis.jpg" },
+            { q: "Cuaca di London pada waktu malam _______ sejuk.", options: ["sekali", "agak", "nian"], ans: "agak", type: "multiple", img: "london-malam.jpg" },
+            { q: "Manakah ayat yang gramatis?", options: ["Paling indah sekali", "Sangat indah sekali", "Terlalu indah sekali"], ans: "Sangat indah sekali", type: "multiple", img: "pemandangan-hijau.jpg" },
+            { q: "Kamera ini menangkap gambar dengan _______ tajam.", options: ["benar", "sungguh", "sekali"], ans: "sungguh", type: "multiple", img: "kamera-dslr.jpg" },
+            { q: "Suasana di dalam perpustakaan _______ tenang.", options: ["cukup", "benar", "nian"], ans: "cukup", type: "multiple", img: "perpustakaan-tenang.jpg" },
+            { q: "Kereta lumba itu dipandu dengan _______ laju.", options: ["paling", "nian", "sangat"], ans: "sangat", type: "multiple", img: "kereta-lumba.jpg" },
+            { q: "Kasut sukan ini mahal _______ .", options: ["benar", "terlalu", "agak"], ans: "benar", type: "multiple", img: "kasut-mahal.jpg" },
+            { q: "Pilih ayat yang SALAH:", options: ["Agak besar", "Paling besar sekali", "Besar nian"], ans: "Paling besar sekali", type: "multiple", img: "gajah-besar.jpg" },
+            { q: "_______ sukar bagi saya menyaingi kepantasan awak.", options: ["Benar", "Sekali", "Amat"], ans: "Amat", type: "multiple", img: "atlet-lari.jpg" },
+            { q: "Bilik hotel ini _______ selesa dan bersih.", options: ["sekali", "cukup", "benar"], ans: "cukup", type: "multiple", img: "bilik-hotel.jpg" }
+        ];
+
+        const FINAL_TASK = { 
+            q: "Misi Terakhir: Bina kapsyen OOTD anda menggunakan formula 'Bebas + Belakang'.", 
+            type: "writing",
+            img: "fesyen-ootd.jpg" 
+        };
+
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function resetDrills() {
+            drillIdx = 0;
+            activeDrills = shuffleArray(ORIGINAL_DRILLS);
+            activeDrills.push(FINAL_TASK); 
+            renderDrill();
+        }
+
+        // --- RESET LOGIC WITH PASSWORD 21 ---
+        async function confirmReset() {
+            const pwdInput = document.getElementById('resetPassword').value;
+            if(!SCRIPT_URL) return;
+            
+            if(pwdInput !== "21") {
+                alert("Password SALAH! Hanya cikgu dibenarkan.");
+                return;
+            }
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify({ 
+                        action: 'reset',
+                        password: pwdInput
+                    })
+                });
+                document.getElementById('reset-modal').style.display = 'none';
+                document.getElementById('resetPassword').value = "";
+                alert("Database dikosongkan.");
+                loadFeed(); 
+            } catch(e) {
+                console.error("Reset failed", e);
+            }
+        }
+
+        // --- KEYBOARD & FULLSCREEN ---
+        document.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            const isTyping = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
+            if (key === 'f' && !isTyping) {
+                if (!document.fullscreenElement) { document.documentElement.requestFullscreen(); }
+                else { document.exitFullscreen(); }
+            }
+            if (!isTyping && document.getElementById('instagrammar-ui').style.display !== 'flex') {
+                if(key === 'arrowright') changeSlide(1);
+                if(key === 'arrowleft') changeSlide(-1);
+            }
+        });
+
+        function changeSlide(dir) {
+            const maxSlides = 3; 
+            const nextIdx = Math.max(0, Math.min(maxSlides, currentSlideIdx + dir));
+            if (currentSlideIdx !== nextIdx) {
+                document.querySelectorAll('.slide-view').forEach(s => s.classList.add('hidden'));
+                document.getElementById(`slide-${nextIdx}`).classList.remove('hidden');
+                currentSlideIdx = nextIdx;
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        function startInstaGrammar() {
+            document.getElementById('instagrammar-ui').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+            lucide.createIcons();
+        }
+
+        function enterApp() {
+            const name = document.getElementById('studentName').value.trim();
+            if(!name) return;
+            userData.name = name;
+            document.getElementById('user-badge').innerText = name[0].toUpperCase();
+            document.getElementById('insta-login').classList.add('hidden');
+            document.getElementById('insta-feed').classList.remove('hidden');
+            resetDrills(); 
+            lucide.createIcons();
+        }
+
+        function renderDrill() {
+            const list = document.getElementById('drill-list');
+            const d = activeDrills[drillIdx];
+            
+            if(!d) {
+                list.innerHTML = `<div class="p-12 text-center flex flex-col items-center justify-center h-full text-black">
+                    <i data-lucide="award" class="w-24 h-24 text-yellow-500 mb-8 animate-bounce mx-auto"></i>
+                    <h2 class="text-4xl font-bold mb-6 tracking-tighter uppercase">Mission Accomplished!</h2>
+                    <p class="text-lg text-gray-500 mb-12 leading-tight">Syabas Ejen ${userData.name}! <br>Anda telah menguasai Kata Penguat.</p>
+                    <button onclick="location.reload()" class="btn-insta">KEMBALI KE NOTA</button>
+                </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            if(d.type === "writing") {
+                list.innerHTML = `
+                <div class="p-6 animate-pop">
+                    <div class="bg-gray-50 border-2 p-10 rounded-[40px] shadow-sm text-black">
+                        <p class="text-[12px] font-bold text-pink-600 mb-6 uppercase tracking-widest">Misi Terakhir</p>
+                        <h3 class="text-2xl font-bold mb-8 italic text-black leading-tight">"${d.q}"</h3>
+                        <div class="mb-6 rounded-3xl overflow-hidden h-48 bg-gray-200">
+                            <img src="${d.img}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-gray-400\'>[Gunakan: ${d.img}]</div>'">
+                        </div>
+                        <textarea id="writingInput" class="w-full border-2 border-gray-100 p-6 rounded-3xl text-xl mb-8 outline-none focus:border-pink-500 text-black shadow-inner" rows="4" placeholder="Cth: Pakaian ini sungguh menarik sekali..."></textarea>
+                        <button onclick="submitFinal()" class="btn-insta py-6 text-xl shadow-xl">PUBLISH TO FEED</button>
+                    </div>
+                </div>`;
+            } else {
+                list.innerHTML = `
+                <article class="mb-8 animate-pop">
+                    <div class="flex items-center gap-4 p-5">
+                        <div class="w-12 h-12 bg-gradient-to-tr from-yellow-400 to-pink-500 rounded-full border flex items-center justify-center text-white font-black">IG</div>
+                        <div>
+                            <span class="font-bold text-lg text-black block leading-none">@ejen_bahasa</span>
+                            <span class="text-xs text-gray-400 uppercase">Misi ${drillIdx + 1} / 14</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-80 bg-gray-200 border-y flex items-center justify-center relative">
+                        <img src="${d.img}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'flex items-center justify-center text-gray-400 text-sm\'>[Nama fail: ${d.img}]</div>'">
+                    </div>
+                    <div class="p-6 text-black">
+                        <div class="flex gap-8 mb-6 text-black"><i data-lucide="heart" class="w-8 h-8"></i><i data-lucide="message-circle" class="w-8 h-8"></i><i data-lucide="send" class="w-8 h-8"></i></div>
+                        <p class="text-xl mb-8 leading-relaxed text-black"><b>@ejen_bahasa</b> ${d.q}</p>
+                        <div class="space-y-4">
+                            ${d.options.map(opt => `<button onclick="checkDrill(this, '${opt}')" class="w-full p-6 border-2 rounded-[25px] text-xl font-bold text-left hover:bg-gray-50 active:scale-98 transition-all shadow-sm text-black bg-white">${opt}</button>`).join('')}
+                        </div>
+                    </div>
+                </article>`;
+            }
+            lucide.createIcons();
+        }
+
+        async function checkDrill(btn, opt) {
+            const correct = activeDrills[drillIdx].ans;
+            if(opt === correct) {
+                btn.classList.add('correct-pulse');
+                userData.score += 50;
+                await submitToGas(`[DRILLED] Soalan ${drillIdx+1} Lulus`);
+                setTimeout(() => { drillIdx++; renderDrill(); }, 1200);
+            } else {
+                btn.classList.add('wrong-shake');
+                setTimeout(() => btn.classList.remove('wrong-shake'), 400);
+            }
+        }
+
+        async function submitFinal() {
+            const val = document.getElementById('writingInput').value.trim();
+            if(val.split(/\s+/).length < 5) { alert("Sila tulis kapsyen yang lebih lengkap (min 5 patah perkataan)."); return; }
+            const list = ['sangat', 'amat', 'sungguh', 'paling', 'terlalu', 'agak', 'sekali', 'benar', 'nian', 'cukup'];
+            const found = list.filter(word => val.toLowerCase().includes(word));
+            if(found.length < 2) { alert("Jangan lupa gunakan sekurang-kurangnya 2 kata penguat!"); return; }
+            
+            alert("🔥 Caption berjaya dipos ke feed kelas!");
+            await submitToGas(`[POST FINAL] ${val}`);
+            drillIdx++;
+            renderDrill();
+        }
+
+        async function submitToGas(msg) {
+            if(!SCRIPT_URL) return;
+            try { await fetch(SCRIPT_URL, { 
+                method: 'POST', 
+                mode: 'no-cors', 
+                body: JSON.stringify({ name: userData.name, message: msg }) 
+            }); } catch(e) {}
+        }
+
+        function showExplore() {
+            document.getElementById('insta-feed').classList.add('hidden');
+            document.getElementById('instagrammar-ui').scrollTop = 0;
+            document.getElementById('insta-explore').classList.remove('hidden');
+            loadFeed();
+            if(autoRefresh) clearInterval(autoRefresh);
+            autoRefresh = setInterval(loadFeed, 2000); 
+        }
+
+        function closeExplore() {
+            document.getElementById('insta-explore').classList.add('hidden');
+            document.getElementById('insta-feed').classList.remove('hidden');
+            if(autoRefresh) { clearInterval(autoRefresh); autoRefresh = null; }
+        }
+
+        async function loadFeed() {
+            const container = document.getElementById('explore-container');
+            if(!SCRIPT_URL) return;
+            try {
+                const res = await fetch(SCRIPT_URL);
+                const data = await res.json();
+                const posts = data.filter(d => d.message.includes('[POST FINAL]')).reverse();
+                if(posts.length === 0) { container.innerHTML = '<div class="text-center py-24 text-gray-300 italic text-xl">Belum ada post kelas lagi.</div>'; return; }
+                container.innerHTML = posts.map(p => `
+                    <div class="bg-white border-2 rounded-[30px] p-6 shadow-sm animate-pop text-black">
+                        <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 bg-gradient-to-tr from-yellow-400 to-pink-500 rounded-full flex items-center justify-center text-sm font-bold text-white">${p.name[0]}</div><span class="font-bold text-lg text-black">${p.name}</span></div>
+                        <p class="text-lg text-gray-800 italic leading-relaxed">"${p.message.replace('[POST FINAL] ', '')}"</p>
+                    </div>
+                `).join('');
+            } catch(e) {}
+        }
+
+        window.onload = () => lucide.createIcons();
+    </script>
+</body>
+</html>
